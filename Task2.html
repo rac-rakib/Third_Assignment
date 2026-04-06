@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book List App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 60%;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+        }
+
+        th, td {
+            padding: 10px;
+        }
+
+        .delete {
+            background: red;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Book List</h2>
+
+    <input type="text" id="bookName" placeholder="Book Name">
+    <input type="text" id="authorName" placeholder="Author Name">
+    <button onclick="addBook()">Add Book</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Author</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="bookList"></tbody>
+    </table>
+
+    <script>
+        let books = JSON.parse(localStorage.getItem("books")) || [];
+
+        // Load saved books on page load
+        window.onload = function () {
+            books.forEach(book => renderBook(book));
+        };
+
+        function addBook() {
+            let bookName = document.getElementById("bookName").value;
+            let authorName = document.getElementById("authorName").value;
+
+            // Validation
+            if (bookName === "" || authorName === "") {
+                alert("Please enter book and author name!");
+                return;
+            }
+
+            let book = {
+                name: bookName,
+                author: authorName
+            };
+
+            books.push(book);
+            localStorage.setItem("books", JSON.stringify(books));
+
+            renderBook(book);
+
+            // Clear input
+            document.getElementById("bookName").value = "";
+            document.getElementById("authorName").value = "";
+        }
+
+        // Create dynamic row
+        function renderBook(book) {
+            let tbody = document.getElementById("bookList");
+
+            let tr = document.createElement("tr");
+
+            tr.innerHTML = `
+                <td>${book.name}</td>
+                <td>${book.author}</td>
+                <td><button class="delete">Delete</button></td>
+            `;
+
+            tbody.appendChild(tr);
+        }
+
+        // Event Delegation (Event Bubbling)
+        document.getElementById("bookList").addEventListener("click", function(e) {
+            if (e.target.classList.contains("delete")) {
+                let row = e.target.parentElement.parentElement;
+                let bookName = row.children[0].innerText;
+
+                // Remove from array
+                books = books.filter(book => book.name !== bookName);
+
+                // Update localStorage
+                localStorage.setItem("books", JSON.stringify(books));
+
+                // Remove from UI
+                row.remove();
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        h3 {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Expense Calculator</h2>
+
+    <input type="text" id="amount" placeholder="Enter amount">
+    <button onclick="addExpense()">Add</button>
+
+    <h3>Total Expense: <span id="total">0</span> BDT</h3>
+
+    <script>
+        let expenses = [];
+
+        // Calculate total using reduce()
+        function calculateTotal() {
+            return expenses.reduce((sum, value) => sum + value, 0);
+        }
+
+        // Add expense function
+        function addExpense() {
+            let input = document.getElementById("amount");
+            let value = input.value;
+
+            // Validation
+            if (value === "" || isNaN(value)) {
+                alert("Please enter a valid number!");
+                return;
+            }
+
+            let amount = parseFloat(value);
+
+            // Add to array
+            expenses.push(amount);
+
+            // Update total
+            document.getElementById("total").innerText = calculateTotal();
+
+            // Clear input
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
